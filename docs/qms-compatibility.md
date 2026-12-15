@@ -10,6 +10,7 @@ This profile is based on QMS's official developer documentation and node-bundle 
 | Current node bundle | Reth `868b200a11`; Casimir `bb36afd9e7` | Informational release provenance |
 | RPC | `https://rpc.testnet.qms.finance` | Default read-only endpoint |
 | Public endpoint | dRPC-operated, free, shared and rate-limited; testing/development only | Warning in docs; not recommended for production |
+| Client-version method | dRPC processes `web3_clientVersion` at its proxy layer | Do not infer the upstream QMS execution-client build from this response |
 | RPC namespaces | `eth`, `net`, `web3`; `debug` and `trace` unavailable on public endpoint | No debug/trace calls |
 | Transaction types | 0, 1, 2, 4 supported; type 3 blob rejected with `-32003` | Static compatibility warning; no test transaction submitted |
 | Finality | `safe` and `finalized` return the same latest finalized block | Compare block number and hash |
@@ -27,6 +28,8 @@ This profile is based on QMS's official developer documentation and node-bundle 
 - Deploy a smart contract: https://docs.qms.finance/for-developers/deploy-a-smart-contract/
 - Official node bundle and metadata: https://github.com/qmsfinance/qms-testnet
 - Pinned genesis metadata: https://github.com/qmsfinance/qms-testnet/blob/d50a8e66c938e6df03655bae56a0f7d64d5f15c6/metadata/el_genesis_block_hash.txt
+- dRPC proxy-processed methods: https://drpc.org/docs/gettingstarted/verification
+- dRPC request routing: https://drpc.org/docs/howitworks/overview
 - Testnet 2 and roadmap: https://qms.finance/news/testnet-2-post-quantum-security-and-the-road-to-mainnet
 
 ## Explicit limitations

@@ -24,6 +24,10 @@ ChainAssure requires both:
 
 The genesis pin is tied to metadata commit `d50a8e66c938e6df03655bae56a0f7d64d5f15c6`. A mismatch may indicate a testnet reset or a wrong endpoint. It is a failure requiring review, not an automatic instruction to overwrite the pin.
 
+## dRPC boundary
+
+The public QMS RPC is operated by dRPC. dRPC documents that `web3_clientVersion` is processed at the proxy layer; the returned `Geth/v10.0.0/drpc` string is therefore gateway metadata, not proof of the upstream QMS execution-client build. QMS's node-bundle repository separately publishes its Reth and Casimir container tags.
+
 ## Trust and safety boundaries
 
 1. The default endpoint is the public QMS Testnet RPC. QMS documents it as shared, rate-limited, and intended for development/testing, not production traffic.

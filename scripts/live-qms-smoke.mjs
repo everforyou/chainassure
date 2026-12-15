@@ -48,10 +48,10 @@ try {
     networkVersion === String(QMS_TESTNET.chainId) ? "net_version agrees with chain ID." : "net_version differs from chain ID; review client/provider semantics.",
     "net_version=" + String(networkVersion));
 
-  const clientVersion = await call("web3_clientVersion");
-  add("client-version", typeof clientVersion === "string" && clientVersion.length > 0 ? "pass" : "warn",
-    typeof clientVersion === "string" ? "Execution client returned a version string." : "Client version was unavailable.",
-    String(clientVersion));
+  const gatewayClientVersion = await call("web3_clientVersion");
+  add("client-version", "info",
+    "dRPC returned gateway-side client-version metadata; this method is processed at the proxy layer and does not identify the QMS upstream execution-client build.",
+    "web3_clientVersion=" + String(gatewayClientVersion));
 
   const genesis = await call("eth_getBlockByNumber", ["0x0", false]);
   const genesisMatches = validBlock(genesis) && genesis.hash.toLowerCase() === QMS_TESTNET.genesisBlockHash.toLowerCase();
@@ -114,7 +114,7 @@ try {
     observed: {
       chainId,
       networkVersion,
-      clientVersion,
+      gatewayClientVersion,
       genesis: blockSummary(genesis),
       latest: blockSummary(latest),
       safe: blockSummary(safe),

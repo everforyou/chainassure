@@ -129,12 +129,12 @@ The expected genesis hash is pinned to official QMS node-bundle metadata commit 
 | doctor | Run read-only network, genesis, finality and fee diagnostics |
 | live:smoke | Run a bounded one-shot live RPC verification |
 | compat | Print QMS's documented compatibility profile |
-| monitor | Poll latest/finalized progress; use only where permitted |
+| monitor | Poll latest/finalized blocks; use only where permitted |
 
 ## Current limitations
 
-- Live RPC behavior must be verified from a network-enabled environment. The previous local execution environment could not resolve the RPC hostname; a successful status page is not a substitute for a JSON-RPC response.
-- The live smoke workflow is limited to the dedicated verification branch and uses only read-only calls.
+- The live RPC check verifies a point-in-time response from dRPC's public endpoint; it does not independently verify consensus or the upstream client binary.
+- The live smoke workflow is manual-dispatch only after the initial one-off verification.
 - The monitor command is a simple single-process observer, not a production alerting service.
 - Fee suggestions are informational. They are not transaction simulation or a guarantee of inclusion.
 - Gas headroom is configurable; the 20% default reflects an example in QMS documentation, not a universal rule.
@@ -145,6 +145,7 @@ The expected genesis hash is pinned to official QMS node-bundle metadata commit 
 
 - [Architecture](docs/architecture.md)
 - [QMS compatibility profile](docs/qms-compatibility.md)
+- [Live Testnet evidence](docs/live-test-evidence.md)
 - [Proposed paid pilot](docs/paid-pilot-proposal.md)
 - [Builder application draft](docs/builder-application-draft.md)
 - [QMS terms and commercial boundaries](docs/terms-and-commercial-boundaries.md)
@@ -157,6 +158,7 @@ The expected genesis hash is pinned to official QMS node-bundle metadata commit 
 - [QMS Run a Node](https://docs.qms.finance/for-developers/run-a-node/)
 - [QMS node-bundle metadata](https://github.com/qmsfinance/qms-testnet)
 - [QMS Testnet 2 and roadmap](https://qms.finance/news/testnet-2-post-quantum-security-and-the-road-to-mainnet)
+- [dRPC proxy and verification documentation](https://drpc.org/docs/gettingstarted/verification)
 
 ## License
 

@@ -6,7 +6,9 @@
 - Added explicit genesis identity reporting to diagnostics.
 - Extended local JSON-RPC integration tests for matching and mismatching genesis hashes.
 - Updated the offline fixture to exercise the genesis check without implying live network data.
-- Added a bounded one-shot live RPC smoke test and a dedicated verification-branch workflow.
+- Added a bounded one-shot live RPC smoke test and a dedicated manual-dispatch workflow.
+- Recorded live QMS Testnet evidence.
+- Clarified that dRPC's `web3_clientVersion` response is proxy-side metadata, not proof of the upstream execution-client build.
 - Documented rate-limit, automation, and QMS terms boundaries.
 
 ## 0.1.0 — Initial prototype

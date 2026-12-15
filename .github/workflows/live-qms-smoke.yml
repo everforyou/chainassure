@@ -1,9 +1,6 @@
 name: Live QMS Testnet read-only smoke
 
 on:
-  push:
-    branches:
-      - verify/live-qms-rpc
   workflow_dispatch:
 
 permissions:

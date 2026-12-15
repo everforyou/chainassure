@@ -17,23 +17,41 @@ Date: 2026-12-15
 - The current node bundle metadata identifies Reth `868b200a11` and Casimir `bb36afd9e7`.
 - Official status page reported RPC, explorer, block production, faucet, and block finalization operational when checked on 2026-12-15.
 
+## Live QMS RPC verification
+
+- Live smoke workflow: [run #1 — success](https://github.com/everforyou/chainassure/actions/runs/49583125799).
+- Commit tested: `18b8439f4831c5b0ea9283010ae7d7ef3809d25c`.
+- Runner: GitHub-hosted Ubuntu 26.04.1, Node.js 22.23.5.
+- Requests: 10 sequential read-only JSON-RPC calls, about 1.60 seconds total request latency.
+- Chain ID: `0x4c18`; network ID: `19480`.
+- Genesis hash: exact match to the official QMS node-bundle metadata.
+- Latest block: 133150; safe and finalized: 133148; finality gap: 2.
+- Fee methods: `eth_gasPrice`, `eth_maxPriorityFeePerGas`, and `eth_feeHistory` all responded. The observed gas-price value matched the QMS documented fee formula exactly.
+- Live result: all substantive network, genesis, finality, and fee checks passed. The `web3_clientVersion` response was returned but is informational only because dRPC documents this method as proxy-processed.
+- Full evidence: [docs/live-test-evidence.md](docs/live-test-evidence.md).
+
+## Automated tests and CI
+
+- GitHub Actions CI run #10 for commit `18b8439f4831c5b0ea9283010ae7d7ef3809d25c`: [success](https://github.com/everforyou/chainassure/actions/runs/49583125523).
+- TypeScript compilation: passed.
+- Automated tests: 11 passed, 0 failed.
+- Added tests cover matching and mismatching genesis hashes in both diagnostic-level and end-to-end local JSON-RPC scenarios.
+
 ## Local environment limitation
 
 - A direct local `curl` to the public RPC failed before connecting: DNS resolution returned `Could not resolve host: rpc.testnet.qms.finance`.
 - This is a limitation of the current execution environment, not evidence that QMS is down.
-- A successful public status page is not a substitute for a successful JSON-RPC response.
+- The GitHub-hosted live smoke runner subsequently resolved the endpoint and completed the live JSON-RPC checks successfully.
 
-## This increment
+## dRPC client-version caveat
 
-- Added a pinned genesis-hash check to normal diagnostics.
-- Added local integration coverage for matching and mismatching genesis identities.
-- Added a read-only one-shot live smoke script and a workflow restricted to the dedicated verification branch.
-- Live RPC result: pending the dedicated GitHub Actions runner; do not claim live chain verification until that run completes.
-- No transaction submission, signing, deployment, wallet connection, or faucet interaction was performed.
+- The observed `web3_clientVersion` response was `Geth/v10.0.0/drpc`.
+- dRPC documentation states that `web3_clientVersion` is processed at the proxy layer. It therefore does not identify the upstream QMS execution-client binary.
+- QMS's official node bundle separately publishes Reth and Casimir image tags. The public RPC test does not independently verify the exact upstream client build.
 
 ## Safety and commercial boundaries
 
-- The QMS public RPC is shared, rate-limited, and documented for development/testing.
-- The live smoke workflow makes a bounded set of read-only JSON-RPC calls and has no schedule.
-- QMS Terms of Use restrict bots/scripts and automated access except as expressly permitted. The official developer docs expressly describe JSON-RPC access and show a curl chain-ID check; the one-shot test is limited to this documented developer use. Do not turn it into continuous monitoring without written confirmation.
+- No private keys, wallet connections, signing, transaction submission, deployment, token transfers, or faucet interaction were used.
+- The live smoke test was a bounded one-time read-only check. It is not scheduled.
+- QMS Terms of Use restrict bots/scripts and automated access except as expressly permitted. QMS developer docs expressly describe JSON-RPC access and show a curl chain-ID check; the one-shot test is limited to this documented developer use. Do not turn it into continuous monitoring without written confirmation.
 - QMS Terms also prohibit advertising/selling QMS-specific services without written consent and reserve QMS marks. The paid-pilot proposal remains a draft and has not been sent.
