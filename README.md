@@ -8,20 +8,20 @@ ChainAssure is a read-only diagnostics and integration-assurance toolkit. It che
 
 ## Why this exists
 
-QMS is EVM-compatible, but its current testnet documents several integration details that application teams should handle explicitly: type-3 blob transactions are unsupported, `safe` and `finalized` are aliases, fee estimation needs care under load, block production is probabilistic, and `PREVRANDAO` returns zero. ChainAssure turns these details into repeatable checks and developer-facing guidance.
+QMS is EVM-compatible, but its current testnet documents several integration details that application teams should handle explicitly: type-3 blob transactions are unsupported, safe and finalized are aliases, fee estimation needs care under load, block production is probabilistic, and PREVRANDAO returns zero. ChainAssure turns these details into repeatable checks and developer-facing guidance.
 
 ## Safety
 
 - Read-only JSON-RPC only.
 - No wallet connection, private keys, seed phrases, signing, transaction submission, token transfers, or deployment.
-- Dashboard binds to `127.0.0.1` by default.
+- Dashboard binds to 127.0.0.1 by default.
 - Default RPC is QMS's shared, rate-limited public testnet endpoint. QMS documents it for development/testing, not production.
 - No claim of protocol audit, cryptographic verification, or mainnet readiness. Respect QMS/dRPC rate limits; the public RPC is for development and testing only.
 
 ## Requirements
 
 - Node.js 20 or newer.
-- TypeScript compiler (`tsc`) installed through the development dependency.
+- TypeScript compiler (tsc) installed through the development dependency.
 - No runtime npm dependencies.
 
 ## Quick start
@@ -79,12 +79,12 @@ npm run demo
 
 The demo dashboard clearly labels fixture data as simulated and not live QMS data.
 
-The dashboard uses the same read-only diagnostics and caches results for five seconds to reduce repeated calls to the shared public endpoint. Set `PORT` or `QMS_RPC_URL` to override defaults. Keep `HOST=127.0.0.1` unless you have separately implemented authentication, TLS, and access controls.
+The dashboard uses the same read-only diagnostics and caches results for five seconds to reduce repeated calls to the shared public endpoint. Set PORT or QMS_RPC_URL to override defaults. Keep HOST=127.0.0.1 unless you have separately implemented authentication, TLS, and access controls.
 
 ## TypeScript SDK example
 
 ```ts
-import { QmsRpcClient, getDiagnostics, applyGasBuffer } from "chainassure-qms-profile";
+import { QmsRpcClient, getDiagnostics, applyGasBuffer } from "./dist/index.js";
 
 const client = new QmsRpcClient();
 const report = await getDiagnostics(client);
@@ -100,23 +100,23 @@ console.log(gasLimit);
 | Field | Value |
 |---|---|
 | Network | QMS Testnet |
-| Chain ID | `19480` (`0x4c18`) |
-| RPC | `https://rpc.testnet.qms.finance` |
-| Explorer | `https://testnet.qmsscan.io` |
-| Faucet | `https://faucet.testnet.qms.finance` |
+| Chain ID | 19480 (0x4c18) |
+| RPC | https://rpc.testnet.qms.finance |
+| Explorer | https://testnet.qmsscan.io |
+| Faucet | https://faucet.testnet.qms.finance |
 
 ## Commands
 
 | Command | Purpose |
 |---|---|
-| `doctor` | Run read-only network and fee diagnostics |
-| `compat` | Print QMS's documented compatibility profile |
-| `monitor` | Poll latest/finalized blocks and report progress |
+| doctor | Run read-only network and fee diagnostics |
+| compat | Print QMS's documented compatibility profile |
+| monitor | Poll latest/finalized blocks and report progress |
 
 ## Current limitations
 
-- Live RPC behavior was not exercised as part of the offline prototype build. Run `npm run doctor` from a network-enabled environment to verify the current endpoint.
-- The `monitor` command is a simple single-process observer, not a production alerting service.
+- Live RPC behavior was not exercised as part of the offline prototype build. Run npm run doctor from a network-enabled environment to verify the current endpoint.
+- The monitor command is a simple single-process observer, not a production alerting service.
 - Fee suggestions are informational. They are not transaction simulation or a guarantee of inclusion.
 - Gas headroom is configurable; the 20% default reflects an example in QMS documentation, not a universal rule.
 - ERC-4337/PQ account integration is intentionally deferred until QMS publishes a stable specification.
@@ -140,4 +140,4 @@ console.log(gasLimit);
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See LICENSE.
