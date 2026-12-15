@@ -11,7 +11,8 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test tests/*.test.mjs",
+    "check:scripts": "node --check bin/chainassure.mjs && node --check server/index.mjs && node --check demo/index.mjs && node --check scripts/live-qms-smoke.mjs && node --check scripts/verify-independent-node.mjs && node --check scripts/qms-node-preflight.mjs",
+    "test": "npm run check:scripts && npm run build && node --test tests/*.test.mjs",
     "doctor": "npm run build && node bin/chainassure.mjs doctor",
     "compat": "npm run build && node bin/chainassure.mjs compat",
     "demo": "npm run build && node demo/index.mjs",
