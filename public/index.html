@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0b12" />
+  <meta name="description" content="Read-only diagnostics and finality monitoring for QMS Testnet." />
+  <title>ChainAssure — QMS Testnet Assurance</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ChainAssure home">
+        <span class="brand-mark">C</span>
+        <span><strong>CHAINASSURE</strong><small>NETWORK ASSURANCE</small></span>
+      </a>
+      <div class="top-meta"><span class="live-dot" id="mode-dot"></span><span id="mode-label">READ-ONLY NETWORK ASSURANCE</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">DEVELOPER INFRASTRUCTURE / TESTNET 2</div>
+        <h1>Know your network.<br /><em>Ship with confidence.</em></h1>
+        <p class="hero-copy">An independent diagnostics and integration-assurance workspace for EVM builders, starting with a QMS Testnet compatibility profile. Verify chain identity, inspect finality, and understand QMS-specific EVM behavior before your application ships.</p>
+        <div class="hero-actions">
+          <button id="refresh" class="primary-button">Run network diagnostics <span aria-hidden="true">↗</span></button>
+          <a class="quiet-link" href="https://docs.qms.finance/for-developers/evm-compatibility/" target="_blank" rel="noreferrer">Read QMS compatibility docs ↗</a>
+        </div>
+      </section>
+
+      <section class="network-strip" aria-label="Network details">
+        <div><span class="meta-label">NETWORK</span><strong>QMS Testnet</strong></div>
+        <div><span class="meta-label">CHAIN ID</span><strong>19480 <small>0x4c18</small></strong></div>
+        <div><span class="meta-label">RPC ENDPOINT</span><strong class="mono">rpc.testnet.qms.finance</strong></div>
+        <div><span class="meta-label">BLOCK TARGET</span><strong>10 seconds</strong></div>
+      </section>
+
+      <section class="section-head">
+        <div><div class="eyebrow" id="health-eyebrow">LIVE READ-ONLY CHECKS</div><h2>Network health</h2></div>
+        <div class="last-checked" id="last-checked">Not checked yet</div>
+      </section>
+
+      <section class="metric-grid" aria-live="polite">
+        <article class="metric-card"><span class="meta-label">DIAGNOSTIC STATUS</span><strong id="overall" class="metric-value">—</strong><span id="overall-note" class="metric-note">Run checks to inspect the endpoint</span></article>
+        <article class="metric-card"><span class="meta-label">LATEST BLOCK</span><strong id="latest" class="metric-value mono">—</strong><span class="metric-note">Latest produced block</span></article>
+        <article class="metric-card"><span class="meta-label">FINALIZED BLOCK</span><strong id="finalized" class="metric-value mono">—</strong><span class="metric-note">Last irreversible block</span></article>
+        <article class="metric-card"><span class="meta-label">FINALITY GAP</span><strong id="gap" class="metric-value">—</strong><span class="metric-note">Blocks between latest and finalized</span></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel checks-panel">
+          <div class="panel-heading"><div><div class="eyebrow">DIAGNOSTIC RESULTS</div><h3>Integration checks</h3></div><span class="panel-tag">READ ONLY</span></div>
+          <div id="checks" class="check-list"><div class="empty-state">No diagnostics have been run yet.</div></div>
+        </article>
+        <article class="panel fee-panel">
+          <div class="panel-heading"><div><div class="eyebrow">TRANSACTION GUIDANCE</div><h3>Fee intelligence</h3></div><span class="panel-tag">EIP-1559</span></div>
+          <div class="fee-row"><span>Latest base fee</span><strong id="base-fee">—</strong></div>
+          <div class="fee-row"><span>Priority fee</span><strong id="priority-fee">—</strong></div>
+          <div class="fee-row"><span>Suggested max fee</span><strong id="max-fee">—</strong></div>
+          <p class="note">Suggested max fee follows QMS's documented example: 2 × latest base fee + priority fee. It is a starting point, not a guarantee against future fee changes.</p>
+          <div class="callout"><strong>Gas estimation note</strong><p>QMS documents that <code>eth_estimateGas</code> can return a near-minimum estimate. A configurable 20% margin is a reasonable starting policy for testing.</p></div>
+        </article>
+      </section>
+
+      <section class="section-head compatibility-head"><div><div class="eyebrow">CHAIN-SPECIFIC BEHAVIOR</div><h2>QMS compatibility profile</h2></div><a class="quiet-link" href="https://docs.qms.finance/for-developers/evm-compatibility/" target="_blank" rel="noreferrer">Official documentation ↗</a></section>
+      <section class="compat-grid">
+        <article class="compat-card"><span class="compat-icon">01</span><h3>Transaction types</h3><p>Legacy, access-list, EIP-1559 and EIP-7702 are supported. Type-3 blob transactions are rejected.</p><span class="compat-status warn">TYPE 3 UNSUPPORTED</span></article>
+        <article class="compat-card"><span class="compat-icon">02</span><h3>Finality tags</h3><p><code>safe</code> and <code>finalized</code> resolve to the same latest finalized block on the current release.</p><span class="compat-status good">EXPLICIT FINALITY</span></article>
+        <article class="compat-card"><span class="compat-icon">03</span><h3>Fee estimation</h3><p>Use EIP-1559 fee fields explicitly. <code>eth_gasPrice</code> includes a base-fee safety margin.</p><span class="compat-status good">EIP-1559</span></article>
+        <article class="compat-card"><span class="compat-icon">04</span><h3>Block timing</h3><p>Block production is probabilistic with a 10-second target. It is not a fixed-slot clock.</p><span class="compat-status warn">VARIABLE INTERVALS</span></article>
+        <article class="compat-card"><span class="compat-icon">05</span><h3>Randomness</h3><p><code>PREVRANDAO</code> returns zero on the current release. Do not use it for randomness.</p><span class="compat-status warn">NOT A RANDOMNESS SOURCE</span></article>
+        <article class="compat-card"><span class="compat-icon">06</span><h3>Public RPC scope</h3><p>The public endpoint serves <code>eth</code>, <code>net</code> and <code>web3</code>; <code>debug</code> and <code>trace</code> are unavailable.</p><span class="compat-status">SHARED / RATE LIMITED</span></article>
+      </section>
+
+      <section class="footer-note"><span class="live-dot"></span><p><strong>Safety by default.</strong> ChainAssure uses read-only JSON-RPC methods. It does not request private keys, connect wallets, sign messages, submit transactions, or deploy contracts.</p></section>
+    </main>
+    <footer><span>CHAINASSURE · INDEPENDENT DEVELOPER TOOLING PROTOTYPE</span><span>Not affiliated with or endorsed by QMS Network.</span></footer>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
