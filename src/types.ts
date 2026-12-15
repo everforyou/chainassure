@@ -46,10 +46,13 @@ export interface DiagnosticReport {
     name: string;
     chainId: string | null;
     expectedChainId: string;
+    expectedGenesisHash: string;
+    genesisMetadataCommit: string;
     rpcUrl: string;
     checkedAt: string;
   };
   blocks: {
+    genesis: RpcBlock | null;
     latest: RpcBlock | null;
     safe: RpcBlock | null;
     finalized: RpcBlock | null;

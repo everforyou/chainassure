@@ -1,6 +1,6 @@
 {
   "name": "chainassure-qms-profile",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Independent read-only EVM integration diagnostics with a QMS Testnet compatibility profile.",
   "type": "module",
@@ -15,7 +15,8 @@
     "doctor": "npm run build && node bin/chainassure.mjs doctor",
     "compat": "npm run build && node bin/chainassure.mjs compat",
     "demo": "npm run build && node demo/index.mjs",
-    "dashboard": "npm run build && node server/index.mjs"
+    "dashboard": "npm run build && node server/index.mjs",
+    "live:smoke": "npm run build && node scripts/live-qms-smoke.mjs"
   },
   "license": "MIT",
   "devDependencies": { "typescript": "^5.7.2" }

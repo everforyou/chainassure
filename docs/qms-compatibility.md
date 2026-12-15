@@ -1,10 +1,13 @@
 # QMS Testnet compatibility profile
 
-This profile is based on QMS's official documentation reviewed on 2026-12-15. Re-check before every release because testnet behavior can change.
+This profile is based on QMS's official developer documentation and node-bundle metadata reviewed on 2026-12-15. Re-check before every release because testnet behavior can change.
 
 | Topic | Documented behavior | ChainAssure treatment |
 |---|---|---|
 | Chain | QMS Testnet, chain ID 19480 (`0x4c18`) | Hard identity check |
+| Genesis | `0xd6cc3645464c52b28689279443579352b41211474f0ed14b1fb9115b341cc8dc` | Compare block 0 with the pinned official node-bundle metadata |
+| Genesis source | `qmsfinance/qms-testnet`, commit `d50a8e66c938e6df03655bae56a0f7d64d5f15c6` | Pin source commit; refresh after official testnet resets |
+| Current node bundle | Reth `868b200a11`; Casimir `bb36afd9e7` | Informational release provenance |
 | RPC | `https://rpc.testnet.qms.finance` | Default read-only endpoint |
 | Public endpoint | dRPC-operated, free, shared and rate-limited; testing/development only | Warning in docs; not recommended for production |
 | RPC namespaces | `eth`, `net`, `web3`; `debug` and `trace` unavailable on public endpoint | No debug/trace calls |
@@ -22,8 +25,10 @@ This profile is based on QMS's official documentation reviewed on 2026-12-15. Re
 - EVM Compatibility: https://docs.qms.finance/for-developers/evm-compatibility/
 - Run a Node: https://docs.qms.finance/for-developers/run-a-node/
 - Deploy a smart contract: https://docs.qms.finance/for-developers/deploy-a-smart-contract/
+- Official node bundle and metadata: https://github.com/qmsfinance/qms-testnet
+- Pinned genesis metadata: https://github.com/qmsfinance/qms-testnet/blob/d50a8e66c938e6df03655bae56a0f7d64d5f15c6/metadata/el_genesis_block_hash.txt
 - Testnet 2 and roadmap: https://qms.finance/news/testnet-2-post-quantum-security-and-the-road-to-mainnet
 
 ## Explicit limitations
 
-ChainAssure does not independently verify the implementation of QMS consensus or cryptographic signatures. It queries the public JSON-RPC endpoint and checks observable execution-layer behavior only. It does not claim to audit the QMS protocol or validate ML-DSA/Ed25519 finality proofs.
+ChainAssure does not independently verify the implementation of QMS consensus or cryptographic signatures. It queries the public JSON-RPC endpoint and checks observable execution-layer behavior only. It does not claim to audit the QMS protocol or validate ML-DSA/Ed25519 finality proofs. The genesis pin can become stale if QMS resets Testnet; update it only after checking the official node-bundle repository.

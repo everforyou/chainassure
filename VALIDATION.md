@@ -2,37 +2,38 @@
 
 Date: 2026-12-15
 
-## Local validation
+## Baseline repository validation
 
-- TypeScript compilation: passed with the environment's global TypeScript 5.8.3 compiler.
-- Automated tests: 9 passed, 0 failed.
-- End-to-end diagnostics against a local JSON-RPC fixture: passed.
-- Wrong-chain rejection: passed.
-- safe/finalized divergence warning: passed.
-- Dashboard static smoke test: /, /app.js, and /styles.css returned HTTP 200 from the loopback server.
-- Demo-mode smoke test: /api/meta identified the fixture as demo; /api/diagnostics returned chain ID 0x4c18, fixture block values and seven checks (six pass, one informational).
+- Main branch HEAD before this increment: `29293d24e9602bc8eb182bf15823fe527de8653b`.
+- GitHub Actions CI run #8 for that exact commit: success.
+- Workflow job: `test`; checkout, Node.js 22 setup, `npm install`, and `npm test` all completed successfully.
+- The earlier run #1 failed during initial repository setup; runs #2–#8 succeeded. Do not represent the entire history as uniformly green.
 
-## GitHub Actions verification
+## QMS source-of-truth review
 
-- Workflow: CI, run #7.
-- Commit: 97bbbd2e25cc15d17b7d5d1737ebc33b188709d5.
-- Result: success.
-- Both npm install and npm test completed successfully on GitHub-hosted Ubuntu with Node.js 22.
-- Test output: 9 passed, 0 failed.
+- Official QMS developer docs identify chain ID 19480 and RPC `https://rpc.testnet.qms.finance`.
+- Official QMS node-bundle repository `qmsfinance/qms-testnet` main commit reviewed: `d50a8e66c938e6df03655bae56a0f7d64d5f15c6`.
+- That commit pins block 0 to `0xd6cc3645464c52b28689279443579352b41211474f0ed14b1fb9115b341cc8dc`.
+- The current node bundle metadata identifies Reth `868b200a11` and Casimir `bb36afd9e7`.
+- Official status page reported RPC, explorer, block production, faucet, and block finalization operational when checked on 2026-12-15.
 
-## Remaining validation
+## Local environment limitation
 
-- Local dependency installation from npm timed out in this environment; the local test/build run used the preinstalled global TypeScript 5.8.3 compiler. GitHub Actions successfully installed the declared dependencies. A package lockfile has not been generated.
-- Live QMS RPC verification: not completed. The read-only eth_chainId request failed before connecting because this environment could not resolve rpc.testnet.qms.finance (curl: (6) Could not resolve host). This is an environment DNS/network limitation, not evidence that QMS is down.
-- Browser-rendered screenshot/accessibility audit: not performed.
-- External builder/user testing: none yet.
-- Hosted demo or production deployment: not performed.
+- A direct local `curl` to the public RPC failed before connecting: DNS resolution returned `Could not resolve host: rpc.testnet.qms.finance`.
+- This is a limitation of the current execution environment, not evidence that QMS is down.
+- A successful public status page is not a substitute for a successful JSON-RPC response.
 
-## Publication
+## This increment
 
-The source repository is public at https://github.com/everforyou/chainassure. The initial source, dashboard, tests and project documents are committed to main. Repository publication does not mean the application is deployed or endorsed by QMS.
+- Added a pinned genesis-hash check to normal diagnostics.
+- Added local integration coverage for matching and mismatching genesis identities.
+- Added a read-only one-shot live smoke script and a workflow restricted to the dedicated verification branch.
+- Live RPC result: pending the dedicated GitHub Actions runner; do not claim live chain verification until that run completes.
+- No transaction submission, signing, deployment, wallet connection, or faucet interaction was performed.
 
-## Safety
+## Safety and commercial boundaries
 
-- No private keys, wallet connections, signing, transaction submission, contract deployment, or real funds were used.
-- The demo mode uses simulated local RPC fixtures and labels them as simulated; its block heights and fee data are not live chain data.
+- The QMS public RPC is shared, rate-limited, and documented for development/testing.
+- The live smoke workflow makes a bounded set of read-only JSON-RPC calls and has no schedule.
+- QMS Terms of Use restrict bots/scripts and automated access except as expressly permitted. The official developer docs expressly describe JSON-RPC access and show a curl chain-ID check; the one-shot test is limited to this documented developer use. Do not turn it into continuous monitoring without written confirmation.
+- QMS Terms also prohibit advertising/selling QMS-specific services without written consent and reserve QMS marks. The paid-pilot proposal remains a draft and has not been sent.

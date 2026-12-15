@@ -4,12 +4,12 @@
 
 ## Objective
 
-Deliver a reusable, read-only QMS integration and assurance toolkit that helps independent builders detect chain identity, finality, fee-estimation, and EVM-compatibility issues before production integration.
+Deliver a reusable, read-only QMS integration and assurance toolkit that helps independent builders detect chain identity, genesis, finality, fee-estimation, and EVM-compatibility issues before production integration.
 
 ## Four-week pilot scope
 
 1. TypeScript JSON-RPC SDK with typed methods, timeout handling, and structured errors.
-2. `chainassure doctor` CLI for chain ID, latest/safe/finalized blocks, EIP-1559 fee methods, and documented compatibility checks.
+2. `chainassure doctor` CLI for chain ID, official genesis hash, latest/safe/finalized blocks, EIP-1559 fee methods, and documented compatibility checks.
 3. Finality monitor that detects stale progress and reports finalized-hash changes without submitting transactions.
 4. Responsive dashboard for network diagnostics.
 5. Foundry/Hardhat integration examples and reproducible automated tests.
@@ -29,6 +29,7 @@ These are proposed rates and terms, not a statement that QMS has offered or budg
 ## Acceptance criteria
 
 - Chain ID mismatch is detected and reported as a failure.
+- Genesis block hash matches the pinned official QMS node-bundle metadata; any mismatch is reported as a failure pending manual review.
 - `safe`/`finalized` block number and hash are compared and differences are surfaced.
 - Fee RPC methods are queried without signing or broadcasting transactions.
 - QMS-documented type-3 blob transaction incompatibility is displayed without sending a blob transaction.

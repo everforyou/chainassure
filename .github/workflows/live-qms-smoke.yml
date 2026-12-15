@@ -1,0 +1,28 @@
+name: Live QMS Testnet read-only smoke
+
+on:
+  push:
+    branches:
+      - verify/live-qms-rpc
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-qms-smoke
+  cancel-in-progress: false
+
+jobs:
+  read-only-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run one bounded live read-only verification
+        run: npm run live:smoke
