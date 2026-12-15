@@ -9,6 +9,11 @@ const publicDir = join(here, "..", "public");
 const host = process.env.HOST ?? "127.0.0.1";
 const port = Number(process.env.PORT ?? "4173");
 const rpcUrl = process.env.QMS_RPC_URL ?? QMS_TESTNET.rpcUrl;
+const rpcHostname = new URL(rpcUrl).hostname;
+if (rpcHostname === "rpc.testnet.qms.finance" && process.env.QMS_PUBLIC_RPC_AUTOMATION_CONFIRMED !== "true") {
+  console.error("Blocked: the dashboard would make automated requests to the QMS public RPC. Obtain written QMS permission for this request pattern, then set QMS_PUBLIC_RPC_AUTOMATION_CONFIRMED=true. For local-only use, set QMS_RPC_URL=http://127.0.0.1:8545.");
+  process.exit(2);
+}
 const client = new QmsRpcClient({ rpcUrl, timeoutMs: Number(process.env.QMS_RPC_TIMEOUT_MS ?? "8000") });
 let cachedReport = null;
 let cachedAt = 0;

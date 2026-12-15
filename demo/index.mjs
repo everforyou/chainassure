@@ -8,10 +8,11 @@ const rpcPort = Number(process.env.DEMO_RPC_PORT ?? "8546");
 const dashboardPort = Number(process.env.PORT ?? "4173");
 const latestNumber = 12_345n;
 const finalizedNumber = 12_343n;
-const hex = (value) => `0x${value.toString(16)}`;
-const hash = (char) => `0x${char.repeat(64)}`;
+const hex = (value) => "0x" + value.toString(16);
+const hash = (char) => "0x" + char.repeat(64);
 const baseFee = "0x3b9aca00"; // 1 gwei, simulated
 const priorityFee = "0x3b9aca00"; // 1 gwei, simulated
+const qmsGenesisHash = "0xd6cc3645464c52b28689279443579352b41211474f0ed14b1fb9115b341cc8dc";
 
 const rpcServer = createServer(async (req, res) => {
   let body = "";
@@ -36,7 +37,8 @@ const rpcServer = createServer(async (req, res) => {
     case "eth_blockNumber": result = hex(latestNumber); break;
     case "eth_getBlockByNumber": {
       const tag = request.params?.[0];
-      if (tag === "latest") result = block(latestNumber, "a", true);
+      if (tag === "0x0") result = { number: "0x0", hash: qmsGenesisHash };
+      else if (tag === "latest") result = block(latestNumber, "a", true);
       else if (tag === "safe" || tag === "finalized") result = block(finalizedNumber, "b");
       else result = null;
       break;
@@ -46,7 +48,7 @@ const rpcServer = createServer(async (req, res) => {
     case "eth_feeHistory": result = { oldestBlock: hex(latestNumber - 4n), baseFeePerGas: [baseFee, baseFee, baseFee, baseFee, baseFee, baseFee], gasUsedRatio: [0.42, 0.51, 0.48, 0.57, 0.45], reward: [[priorityFee], [priorityFee], [priorityFee], [priorityFee], [priorityFee]] }; break;
     default:
       res.writeHead(200, { "content-type": "application/json" });
-      res.end(JSON.stringify({ jsonrpc: "2.0", id: request.id, error: { code: -32601, message: `Method ${request.method} not found in demo fixture` } }));
+      res.end(JSON.stringify({ jsonrpc: "2.0", id: request.id, error: { code: -32601, message: "Method " + request.method + " not found in demo fixture" } }));
       return;
   }
   res.writeHead(200, { "content-type": "application/json" });
@@ -54,13 +56,13 @@ const rpcServer = createServer(async (req, res) => {
 });
 
 await new Promise((resolve) => rpcServer.listen(rpcPort, "127.0.0.1", resolve));
-console.log(`Simulated QMS-like RPC fixture: http://127.0.0.1:${rpcPort}`);
+console.log("Simulated QMS-like RPC fixture: http://127.0.0.1:" + rpcPort);
 const dashboard = spawn(process.execPath, [join(here, "..", "server", "index.mjs")], {
   env: {
     ...process.env,
     HOST: "127.0.0.1",
     PORT: String(dashboardPort),
-    QMS_RPC_URL: `http://127.0.0.1:${rpcPort}`,
+    QMS_RPC_URL: "http://127.0.0.1:" + rpcPort,
     CHAINASSURE_MODE: "demo"
   },
   stdio: "inherit"

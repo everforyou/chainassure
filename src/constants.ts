@@ -8,7 +8,11 @@ export const QMS_TESTNET = Object.freeze({
   faucetUrl: "https://faucet.testnet.qms.finance",
   statusUrl: "https://status.testnet.qms.finance",
   targetBlockTimeSeconds: 10,
-  expectedSafeFinalizedAlias: true
+  expectedSafeFinalizedAlias: true,
+  genesisBlockHash: "0xd6cc3645464c52b28689279443579352b41211474f0ed14b1fb9115b341cc8dc",
+  genesisMetadataCommit: "d50a8e66c938e6df03655bae56a0f7d64d5f15c6",
+  genesisMetadataUrl: "https://github.com/qmsfinance/qms-testnet/blob/d50a8e66c938e6df03655bae56a0f7d64d5f15c6/metadata/el_genesis_block_hash.txt",
+  nodeRelease: Object.freeze({ reth: "868b200a11", casimir: "bb36afd9e7" })
 });
 
 export const QMS_COMPATIBILITY = Object.freeze([
@@ -19,5 +23,5 @@ export const QMS_COMPATIBILITY = Object.freeze([
   { area: "Block production", behavior: "Proof-of-work-style probabilistic block timing; 10-second target, not fixed slots.", impact: "Do not treat block.number or block.timestamp as a precise clock.", severity: "warning" },
   { area: "Randomness", behavior: "PREVRANDAO / block.prevrandao returns zero on the current release.", impact: "Never use PREVRANDAO as a randomness source.", severity: "warning" },
   { area: "EVM hard fork", behavior: "Osaka execution rules from genesis; Prague and earlier forks active.", impact: "Compile for prague or osaka; Cancun-targeted contracts also run.", severity: "info" },
-  { area: "Public RPC", behavior: "Public endpoint serves eth, net, web3 namespaces; debug and trace unavailable.", impact: "Use a self-operated node or a dedicated provider for production/debug workloads.", severity: "warning" }
+  { area: "Public RPC", behavior: "Public endpoint serves eth, net, web3 namespaces; debug and trace unavailable on it.", impact: "Use a self-operated node or a dedicated provider for production/debug workloads.", severity: "warning" }
 ]);

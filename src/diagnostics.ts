@@ -22,7 +22,8 @@ export async function getDiagnostics(client: QmsRpcClient): Promise<DiagnosticRe
     client.getBlock("finalized"),
     client.getGasPrice(),
     client.getMaxPriorityFeePerGas(),
-    client.getFeeHistory()
+    client.getFeeHistory(),
+    client.getBlock("0x0")
   ]);
   const value = <T>(index: number): T | null => {
     const item = settled[index];
@@ -40,11 +41,13 @@ export async function getDiagnostics(client: QmsRpcClient): Promise<DiagnosticRe
   const gasPrice = value<string>(4);
   const priorityFee = value<string>(5);
   const feeHistory = value<unknown>(6);
+  const genesis = value<RpcBlock | null>(7);
   const latestN = blockNumber(latest);
   const finalizedN = blockNumber(finalized);
   const finalityGap = latestN !== null && finalizedN !== null ? Number(latestN - finalizedN) : null;
   const baseFee = latest?.baseFeePerGas ?? null;
   const suggestedMaxFee = baseFee && priorityFee && hexToBigInt(baseFee) !== null && hexToBigInt(priorityFee) !== null ? recommendMaxFeePerGas(baseFee, priorityFee) : null;
+  const genesisMatches = genesis?.hash?.toLowerCase() === QMS_TESTNET.genesisBlockHash.toLowerCase();
 
   const checks: DiagnosticCheck[] = [];
   checks.push({
@@ -54,17 +57,22 @@ export async function getDiagnostics(client: QmsRpcClient): Promise<DiagnosticRe
   });
   checks.push({
     id: "chain-id", title: "Chain identity", status: chainId === QMS_TESTNET.chainIdHex ? "pass" : chainId ? "fail" : "warn",
-    summary: chainId === QMS_TESTNET.chainIdHex ? "Connected to QMS Testnet (19480)." : chainId ? `Expected ${QMS_TESTNET.chainIdHex}; received ${chainId}.` : "Chain ID could not be read.",
+    summary: chainId === QMS_TESTNET.chainIdHex ? "Connected to QMS Testnet (19480)." : chainId ? "Expected " + QMS_TESTNET.chainIdHex + "; received " + chainId + "." : "Chain ID could not be read.",
     detail: failure(0) ?? undefined
   });
   checks.push({
-    id: "finality-tags", title: "Finality tag behavior", status: safe && finalized ? (safe.number === finalized.number && safe.hash === finalized.hash ? "pass" : "warn") : "warn",
-    summary: safe && finalized ? (safe.number === finalized.number && safe.hash === finalized.hash ? "safe and finalized resolve to the same block, as documented by QMS." : "safe and finalized returned different blocks; verify whether the network behavior or documentation changed.") : "Could not read both safe and finalized tags.",
+    id: "genesis", title: "Genesis identity", status: genesisMatches ? "pass" : genesis ? "fail" : "warn",
+    summary: genesisMatches ? "Genesis block hash matches the official QMS node-bundle metadata." : genesis ? "Genesis hash differs from the pinned official QMS metadata; check for a testnet reset or wrong endpoint." : "Genesis block could not be read.",
+    detail: genesis ? "Expected " + QMS_TESTNET.genesisBlockHash + "; received " + String(genesis.hash ?? "missing") + ". Metadata commit: " + QMS_TESTNET.genesisMetadataCommit + "." : failure(7) ?? undefined
+  });
+  checks.push({
+    id: "finality-tags", title: "Finality tag behavior", status: safe && finalized ? (safe.number === finalized.number && safe.hash?.toLowerCase() === finalized.hash?.toLowerCase() ? "pass" : "warn") : "warn",
+    summary: safe && finalized ? (safe.number === finalized.number && safe.hash?.toLowerCase() === finalized.hash?.toLowerCase() ? "safe and finalized resolve to the same block, as documented by QMS." : "safe and finalized returned different blocks; verify whether the network behavior or documentation changed.") : "Could not read both safe and finalized tags.",
     detail: failure(2) ?? failure(3) ?? undefined
   });
   checks.push({
     id: "finality-order", title: "Finality ordering", status: latestN !== null && finalizedN !== null ? (finalizedN <= latestN ? "pass" : "fail") : "warn",
-    summary: latestN !== null && finalizedN !== null ? (finalizedN <= latestN ? `Finalized block is ${finalityGap} block(s) behind latest.` : "Finalized block is ahead of latest; this is inconsistent.") : "Latest/finalized block numbers unavailable."
+    summary: latestN !== null && finalizedN !== null ? (finalizedN <= latestN ? "Finalized block is " + finalityGap + " block(s) behind latest." : "Finalized block is ahead of latest; this is inconsistent.") : "Latest/finalized block numbers unavailable."
   });
   checks.push({
     id: "fees", title: "EIP-1559 fee methods", status: gasPrice && priorityFee && feeHistory ? "pass" : "warn",
@@ -81,8 +89,16 @@ export async function getDiagnostics(client: QmsRpcClient): Promise<DiagnosticRe
   });
 
   return {
-    network: { name: QMS_TESTNET.name, chainId, expectedChainId: QMS_TESTNET.chainIdHex, rpcUrl: client.rpcUrl, checkedAt },
-    blocks: { latest, safe, finalized, finalityGap },
+    network: {
+      name: QMS_TESTNET.name,
+      chainId,
+      expectedChainId: QMS_TESTNET.chainIdHex,
+      expectedGenesisHash: QMS_TESTNET.genesisBlockHash,
+      genesisMetadataCommit: QMS_TESTNET.genesisMetadataCommit,
+      rpcUrl: client.rpcUrl,
+      checkedAt
+    },
+    blocks: { genesis, latest, safe, finalized, finalityGap },
     fees: { gasPrice, priorityFee, baseFee, suggestedMaxFee, source: "Read-only eth_* RPC methods; max fee uses 2 × latest base fee + priority fee." },
     checks,
     overall: outcome(checks)
