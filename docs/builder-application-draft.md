@@ -1,6 +1,6 @@
 # QMS Builder Program — application draft
 
-**Status:** Draft only. Not submitted. Confirm all personal/contact fields and current cohort requirements before submission.
+**Status:** Draft only. Not submitted. Confirm the actual Cohort 2 form fields and the user's contact details before submission.
 
 ## Project
 
@@ -20,11 +20,9 @@
 - GitHub: https://github.com/everforyou
 - LinkedIn: https://www.linkedin.com/in/akira-n-a27a7a406
 
-**Email:** [CONFIRM APPLICATION EMAIL]
+**Preferred application email:** [CONFIRM WITH USER]
 
-**Discord handle:** [USER INPUT REQUIRED]
-
-**X handle:** [USER INPUT REQUIRED]
+**Discord / X / Telegram handles:** [ONLY COMPLETE IF THE APPLICATION FORM REQUIRES THEM; CONFIRM WITH USER]
 
 **Founder identity visibility:** Publicly identifiable through the linked GitHub and LinkedIn profiles; confirm the form selection.
 
@@ -48,8 +46,9 @@ QMS is an EVM-compatible Layer 1 with explicit post-quantum finality and a roadm
 - QMS chain identity, finality-tag and fee-method checks implemented.
 - Pinned genesis verification tied to official QMS node-bundle metadata.
 - Live public QMS Testnet 2 verification completed on 15 December 2026: chain ID 19480, exact genesis hash, latest/safe/finalized block observations and EIP-1559 fee methods verified.
-- Previous CI suite: 11 automated tests passed, 0 failed. Five new independent-node tests are awaiting CI validation in the current pull-request update.
+- Current CI: 20 automated tests passed, 0 failed.
 - Independent local-node preflight and verification tooling implemented; full node sync not yet run.
+- Four tests confirm public-RPC automation is blocked unless the written-permission acknowledgement is set.
 - No external users or independent integrations are claimed yet.
 
 **Source repository:** https://github.com/everforyou/chainassure  
