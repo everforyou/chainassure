@@ -61,12 +61,14 @@ QMS's own node-bundle repository separately publishes its Reth and Casimir conta
 
 - GitHub Actions CI run #10: [success](https://github.com/everforyou/chainassure/actions/runs/49583125523).
 - TypeScript build: passed.
-- Automated tests: 11 passed, 0 failed.
+- Automated tests at the time of the live run: 11 passed, 0 failed.
 - Live read-only smoke run #1: [success](https://github.com/everforyou/chainassure/actions/runs/49583125799).
 
-## Scope and limitations
+## Scope, limitations and future public-RPC access
 
 This is a point-in-time observation of the public dRPC-operated endpoint. It verifies chain ID, genesis identity, block structure, documented finality-tag behavior and fee RPC behavior at the observation time. It does not independently verify QMS consensus, finality signatures, ML-DSA/Ed25519 cryptography, the upstream execution-client binary, or agreement among multiple independent RPC providers.
+
+The QMS Terms of Use restrict automated/scripted access except where QMS expressly permits it. This historical one-off observation is retained as evidence, but ChainAssure now gates future public-RPC smoke and cross-provider scripts behind `QMS_PUBLIC_RPC_AUTOMATION_CONFIRMED=true`. Do not set that acknowledgement or run further automated public-RPC requests until QMS confirms the specific request pattern in writing. The local independent-node verification path does not call the public RPC by default.
 
 No wallet was connected. No private key was used. No transaction, contract deployment, token transfer, or faucet request was made. The testnet's tokens have no monetary value.
 
@@ -76,5 +78,6 @@ No wallet was connected. No private key was used. No transaction, contract deplo
 - QMS EVM Compatibility: https://docs.qms.finance/for-developers/evm-compatibility/
 - QMS node bundle: https://github.com/qmsfinance/qms-testnet
 - Pinned genesis metadata: https://github.com/qmsfinance/qms-testnet/blob/d50a8e66c938e6df03655bae56a0f7d64d5f15c6/metadata/el_genesis_block_hash.txt
+- QMS Terms of Use: https://docs.qms.finance/terms-of-use/
 - dRPC verification and proxy-processed methods: https://drpc.org/docs/gettingstarted/verification
 - dRPC request routing: https://drpc.org/docs/howitworks/overview

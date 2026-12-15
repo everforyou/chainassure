@@ -1,5 +1,10 @@
 import { QMS_TESTNET, QmsRpcClient, hexToBigInt } from "../dist/index.js";
 
+if (process.env.QMS_PUBLIC_RPC_AUTOMATION_CONFIRMED !== "true") {
+  console.error("Blocked: this script makes automated requests to the QMS public RPC. Obtain written QMS permission for this request pattern, then set QMS_PUBLIC_RPC_AUTOMATION_CONFIRMED=true.");
+  process.exit(2);
+}
+
 const client = new QmsRpcClient({ rpcUrl: QMS_TESTNET.rpcUrl, timeoutMs: 15_000 });
 const observations = [];
 const startedAt = new Date().toISOString();

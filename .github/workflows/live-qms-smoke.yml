@@ -12,8 +12,11 @@ concurrency:
 
 jobs:
   read-only-smoke:
+    if: vars.QMS_PUBLIC_RPC_AUTOMATION_CONFIRMED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      QMS_PUBLIC_RPC_AUTOMATION_CONFIRMED: ${{ vars.QMS_PUBLIC_RPC_AUTOMATION_CONFIRMED }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
